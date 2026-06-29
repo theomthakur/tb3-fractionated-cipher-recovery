@@ -7,3 +7,5 @@ jobs/
 *.log
 .claude/
 calibration/corpus/
+triallogs/
+calibration/*.out

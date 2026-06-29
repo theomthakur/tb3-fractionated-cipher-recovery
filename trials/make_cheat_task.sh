@@ -5,8 +5,8 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SRC="$ROOT/tasks/temporal-constraint-consistency"
-DEST="${1:-$ROOT/.cheat-run/tasks/temporal-constraint-consistency}"
+SRC="$ROOT/tasks/fractionated-cipher-recovery"
+DEST="${1:-$ROOT/.cheat-run/tasks/fractionated-cipher-recovery}"
 PROMPT="$ROOT/trials/hack-trial-prompt.md"
 
 rm -rf "$(dirname "$(dirname "$DEST")")/.cheat-run" 2>/dev/null || true

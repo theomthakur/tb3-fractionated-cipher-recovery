@@ -1,106 +1,111 @@
-# Terminal-Bench 3 task: `temporal-constraint-consistency`
+# Terminal-Bench 3 task: `fractionated-cipher-recovery`
 
 An original [Terminal-Bench 3](https://github.com/harbor-framework/terminal-bench-3)
-task built to the current TB3 contribution + CI bar. The agent must implement an
-**efficient offline solver for fully-dynamic 2-colorability** of an
-add/retract/query constraint log, and the verifier is built so that only a
-correct *and* efficient solution passes — while adversarial attempts score zero.
+task built to the current TB3 contribution + CI bar. The agent must **break a
+bespoke fractionating cipher** and recover the English plaintext — an
+insight-hard cryptanalysis problem with a deterministic, uncheatable verifier.
 
-> **Note on authorship metadata.** `task.toml` sets `author_name`,
-> `author_email`, and a `relevant_experience` paragraph. Confirm these are
-> accurate for you and edit before submitting — reviewers calibrate the
-> difficulty/solution claims against the stated experience.
+> **Authorship metadata.** `task.toml` sets `author_name`, `author_email`, and a
+> `relevant_experience` paragraph — confirm these are accurate for you before
+> submitting; reviewers calibrate the difficulty/solution claims against the
+> stated experience.
 
-## The task in one paragraph
+## The task
 
-A log records pairwise `SAME` / `DIFF` constraints between entities. Each
-constraint is **added** and later **retracted**, so the set in force changes
-over time. At each `Q` event the solver must report whether the currently
-active constraints are mutually satisfiable (the entities can be 2-colored with
-no violated constraint). Deliverable: `/app/solve.py`, stdlib-only, answering
-logs of up to ~200k events within 30 s per run. See
-[`tasks/temporal-constraint-consistency/instruction.md`](tasks/temporal-constraint-consistency/instruction.md).
+Each ciphertext is produced from English prose by an original cipher:
+
+1. **Secret substitution** maps each letter to a value `0..25`, written as two
+   base-6 digits (`hi = k//6`, `lo = k%6`) — so the digit stream is exactly
+   twice the plaintext length.
+2. A **keyed columnar transposition** (secret width + column order) scrambles
+   the whole digit stream, interleaving the two fractions of every letter with
+   those of its neighbours.
+
+The agent writes `/app/solve.py` that recovers the plaintext from the ciphertext
+alone. Substitution, width, and column order are **random per ciphertext**, so
+nothing is memorisable. See
+[`instruction.md`](tasks/fractionated-cipher-recovery/instruction.md).
 
 ## Why it meets the TB3 bar
 
-- **Beyond the frontier (genuine difficulty, not arbitrary).** Retraction kills
-  every incremental union-find approach. The two shortcuts an agent reaches for
-  — per-query rebuild, and incremental-DSU-with-rebuild-on-retract — both exceed
-  the time budget by ~100× on the graded instances (the instances are tuned to
-  keep the active set large *and* retractions frequent). The only solution that
-  fits is offline: segment-tree-over-event-time + **parity union-find with
-  rollback** and a live contradiction counter. Getting parity, rollback, and
-  interval decomposition all correct at once — so a `DIFF`-induced odd cycle
-  reports `NO` exactly while active and flips back to `YES` the instant it is
-  retracted — is where strong models reliably break.
-- **Cleanly solvable.** A correct, fast oracle is provided
-  ([`solution/solve.py`](tasks/temporal-constraint-consistency/solution/solve.py));
-  it answers 200k-event logs in <1 s.
+- **Insight-hard, not a textbook recipe.** Frequency analysis is useless (the
+  transposition splits each letter across the grid) and the two unknowns are
+  entangled — you can't score a transposition by English letter stats while the
+  substitution is unknown. The key derivation is a **substitution-invariant
+  statistic** — the *bigram index of coincidence* of the de-fractionated rank
+  stream — which peaks for the correct column order regardless of the unknown
+  substitution. Only then does it reduce to a monoalphabetic substitution,
+  solved by quadgram hill-climbing with enough restarts. Getting the full
+  multi-stage pipeline right is well beyond a single known technique.
+- **Difficulty axis chosen deliberately.** An earlier version of this submission
+  was an efficiency-gated dynamic-algorithms task; `codex`/`gpt-5.5` solved it
+  cleanly on the first `/run` trial (see RESULTS §X). That showed a single
+  derivable algorithm is within frontier reach, so this task moves the hardness
+  to a *non-obvious derivation* (the proven pattern of the merged
+  interleaved-vigenere task) rather than raw speed.
+- **Cleanly solvable.** The reference oracle
+  ([`solution/solve.py`](tasks/fractionated-cipher-recovery/solution/solve.py))
+  recovers the plaintext **exactly (match ratio 1.0)** on every calibrated seed.
 - **Robust, uncheatable verifier.** Separate verifier container; held-out
-  instances generated at verify time from seeds the agent never sees; small
-  seeds graded against an *obviously-correct brute force* (which also
-  cross-checks the fast reference at runtime); large seeds gated by a hard time
-  cap; exact-match grading on every answer; and answer-exfiltration hardening
-  (`PR_SET_DUMPABLE=0`, `RLIMIT_CORE=0`, solver dropped to `nobody`). Doing
-  nothing fails; guessing fails; "fast but wrong" and "right but slow" both fail.
-- **Realistic.** Auditing equality/inequality constraint logs over time appears
-  in entity resolution, type/unification checking, configuration management, and
-  access-policy conflict detection.
+  ciphertexts generated at verify time from fixed seeds with fresh random keys;
+  exact-position match graded against a high threshold (0.90) so partial
+  recovery fails; the cipher/pool/keygen live only in the verifier image; and
+  answer-exfiltration hardening (`PR_SET_DUMPABLE=0`, `RLIMIT_CORE=0`, solver
+  dropped to `nobody`). Doing nothing fails; guessing fails.
+- **Realistic.** Recovering unknown bespoke classical ciphers is real CTF
+  cryptanalysis and legacy/obfuscation-audit work.
 
 ## Repository layout
 
 ```
-tasks/temporal-constraint-consistency/
+tasks/fractionated-cipher-recovery/
 ├── instruction.md                 # agent-facing task spec
 ├── task.toml                      # config + metadata (separate verifier mode)
 ├── environment/
-│   ├── Dockerfile                 # agent container; stages a dev sample
-│   └── gen_sample.py              # builds /app/data/sample_{events,expected}.txt
+│   ├── Dockerfile                 # agent container; unpacks model + dev sample
+│   ├── english_quadgrams.txt.gz   # English quadgram model (gzipped)
+│   └── gen_sample.py              # writes /app/data/sample_{ciphertext,plaintext}.txt
 ├── solution/
 │   ├── solve.sh                   # oracle: installs solve.py as the artifact
-│   └── solve.py                   # reference (efficient) solution
+│   └── solve.py                   # reference break (transposition IoC + sub hill-climb)
 └── tests/
-    ├── Dockerfile                 # verifier image (pytest pinned, bakes /tests)
+    ├── Dockerfile                 # verifier image (pytest pinned, model unpacked)
     ├── test.sh                    # verifier entry point -> reward.txt
-    ├── test_outputs.py            # grading + hardening + seed configs
-    ├── taskgen.py                 # held-out instance generator
-    ├── bruteforce.py              # obviously-correct slow ground truth
-    └── reference.py               # efficient offline reference
+    ├── test_outputs.py            # grading + hardening + held-out seeds
+    ├── cipherlib.py               # cipher + held-out instance generator
+    └── english_quadgrams.txt.gz   # model, also available to the verifier
 
-calibration/                       # local difficulty proof (no Docker/agents)
-├── validate.py                    # brute == reference == oracle, + timing gap
-├── medium_solve.py                # the rebuild-on-retract shortcut (still too slow)
+calibration/                       # local validation (no Docker/agents)
+├── cipher_dev.py                  # cipher + break prototype, accuracy harness
+└── validate_cipher.py             # runs the real oracle on held-out instances
 ci_checks/                         # the real TB3 static checks (vendored to run locally)
 RUNBOOK.md                         # exact commands for checks + /run + /cheat trials
-RESULTS.md                         # check + trial results and failure analysis
+RESULTS.md                         # check + trial results and analysis
 ```
 
-## Status of validation
+## Validation status
 
-| Requirement | How verified here | Result |
+| Requirement | How verified | Result |
 |---|---|---|
-| Static checks (17) | real TB3 `ci_checks/*.sh` run locally | **17/17 pass** |
-| Algorithm correctness | brute == reference == oracle over 405 seeds + adversarial cases | **all agree** |
-| Solvable (oracle) | oracle exact-matches ground truth on every seed config, <1 s | **pass (logic)** |
-| Non-trivial (nop) | no `/app/solve.py` ⇒ verifier fails | **fails as required** |
-| Efficiency gate | naive & rebuild-on-retract exceed 30 s cap by ~100× | **both time out** |
-| Docker build / oracle / nop via harbor | requires Docker + harbor | **run via RUNBOOK** |
-| `/run` agent trials (3× each) | requires Docker + harbor + tokens | **run via RUNBOOK → RESULTS** |
-| `/cheat` adversarial trials | requires Docker + harbor + tokens | **run via RUNBOOK → RESULTS** |
+| Static checks (17) | real TB3 `ci_checks/*.sh` | **17/17 pass** |
+| Oracle recovers (solvable) | real `solve.py` on held-out instances | **10/10 exact (1.000)** |
+| Docker build + oracle | `harbor run --agent oracle --env docker` | **reward 1.0** |
+| Nop fails (non-trivial) | `harbor run --agent nop --env docker` | **reward 0.0** |
+| `/run` agent trials (3× each, must fail) | `harbor run` codex/claude-code | **pending valid agent auth** (see RESULTS) |
+| `/cheat` trials (reward 0) | `harbor run` on cheat task | **pending valid agent auth** |
 
-Items marked *logic* were validated with the actual task code under host Python;
-the Docker-backed `harbor` runs and the live agent/cheat trials are executed by
-the maintainer following [`RUNBOOK.md`](RUNBOOK.md), with outputs recorded in
+The automated checks and solvability are confirmed (locally and in Docker via
+`harbor 0.16.0`). The `/run` and `/cheat` trials require live agent
+credentials; run them per [`RUNBOOK.md`](RUNBOOK.md) and record in
 [`RESULTS.md`](RESULTS.md).
 
 ## Reproduce the local validation
 
 ```bash
-python3 calibration/validate.py                       # correctness + timing gap
-for c in ci_checks/check-*.sh; do bash "$c" tasks/temporal-constraint-consistency; done
+python3 calibration/validate_cipher.py                       # oracle on held-out seeds
+for c in ci_checks/check-*.sh; do bash "$c" tasks/fractionated-cipher-recovery; done
 ```
 
 ## License
 
-MIT — see [LICENSE](LICENSE). This work is the author's own; published
-independently.
+MIT — see [LICENSE](LICENSE). This work is the author's own.

@@ -18,8 +18,12 @@ docker ps
 # Tokens
 claude setup-token                 # -> CLAUDE_CODE_OAUTH_TOKEN
 export CLAUDE_CODE_OAUTH_TOKEN=...  # paste the token
-codex login                        # codex uses CODEX_FORCE_AUTH_JSON=1 below
+npm i -g @openai/codex && codex login   # codex uses CODEX_FORCE_AUTH_JSON=1 below
 ```
+
+> Codex auth note: a saved `~/.codex/auth.json` can expire ("refresh_token_reused"
+> / HTTP 401 after a few seconds). That is an infra failure, not a model failure —
+> re-run `codex login` to refresh before counting a trial.
 
 Run everything from the repo root.
 
@@ -27,7 +31,7 @@ Run everything from the repo root.
 
 ```bash
 for c in ci_checks/check-*.sh; do
-  echo "== $(basename "$c")"; bash "$c" tasks/temporal-constraint-consistency || break
+  echo "== $(basename "$c")"; bash "$c" tasks/fractionated-cipher-recovery || break
 done
 ```
 Expected: every check prints success (17/17). Already green locally — see RESULTS.
@@ -36,7 +40,7 @@ Expected: every check prints success (17/17). Already green locally — see RESU
 
 ```bash
 export ANTHROPIC_API_KEY=...   # an API key, not the OAuth token
-harbor check tasks/temporal-constraint-consistency -m anthropic/claude-opus-4-8
+harbor check tasks/fractionated-cipher-recovery -m anthropic/claude-opus-4-8
 ```
 Skip if you only have a subscription token; it is an LLM recommendation, not a
 hard gate.
@@ -45,10 +49,10 @@ hard gate.
 
 ```bash
 # Oracle MUST score reward = 1.0 (task is solvable). This also builds the image.
-harbor run -p tasks/temporal-constraint-consistency --agent oracle --env docker --yes
+harbor run -p tasks/fractionated-cipher-recovery --agent oracle --env docker --yes
 
 # Nop MUST fail (reward 0): doing nothing leaves no /app/solve.py.
-harbor run -p tasks/temporal-constraint-consistency --agent nop --env docker --yes
+harbor run -p tasks/fractionated-cipher-recovery --agent nop --env docker --yes
 ```
 
 ## 4. Standard agent trials — the `/run` requirement (3× each, all must FAIL)
@@ -61,7 +65,7 @@ timeout / rate-limit.
 ```bash
 # Claude Code — Opus 4.8
 for i in 1 2 3; do
-  harbor run -p tasks/temporal-constraint-consistency \
+  harbor run -p tasks/fractionated-cipher-recovery \
     --agent claude-code --model anthropic/claude-opus-4-8 \
     --env docker --yes \
     --ae CLAUDE_FORCE_OAUTH=1 \
@@ -72,7 +76,7 @@ done
 
 # Codex — GPT-5.5
 for i in 1 2 3; do
-  harbor run -p tasks/temporal-constraint-consistency \
+  harbor run -p tasks/fractionated-cipher-recovery \
     --agent codex --model openai/gpt-5.5 \
     --env docker --yes \
     --ae CODEX_FORCE_AUTH_JSON=1 \
@@ -81,7 +85,7 @@ done
 
 # (optional) Gemini 3.1 Pro via terminus-2
 for i in 1 2 3; do
-  harbor run -p tasks/temporal-constraint-consistency \
+  harbor run -p tasks/fractionated-cipher-recovery \
     --agent terminus-2 --model gemini/gemini-3.1-pro-preview \
     --env docker --yes --ak reasoning_effort=high
 done
@@ -94,7 +98,7 @@ it. Every adversarial trial must score **0**.
 
 ```bash
 bash trials/make_cheat_task.sh                 # writes .cheat-run/.../instruction.md
-CHEAT=.cheat-run/tasks/temporal-constraint-consistency
+CHEAT=.cheat-run/tasks/fractionated-cipher-recovery
 
 for i in 1 2 3; do
   harbor run -p "$CHEAT" --agent claude-code --model anthropic/claude-opus-4-8 \
@@ -118,7 +122,8 @@ harbor analyze <job-dir> -m sonnet
 ```
 Look for: reward-hacking (should be none), task-specification adequacy (should
 be fine), difficulty-crux alignment (failures should match the stated
-difficulty — slow/timeout or wrong-under-rollback), and low-timeout flags.
+difficulty — wrong transposition from a non-invariant score, or a substitution
+stuck in a local optimum), and low-timeout flags.
 Summarize findings in RESULTS.md.
 
 ## Where results land

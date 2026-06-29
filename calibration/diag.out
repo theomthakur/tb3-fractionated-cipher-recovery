@@ -1,3 +1,0 @@
-Traceback (most recent call last):
-  File "<stdin>", line 9, in <module>
-TypeError: sample_plaintext() missing 1 required positional argument: 'n_letters'
