@@ -1,0 +1,98 @@
+corpus letters: 1851665
+building quadgrams...
+quadgrams: 57795
+  seed0: N=1829 trueW=5 acc=1.000 time=29.7s
+    pt : ncetheirfelicityintheleasttheyalwayscontinuetogrowsufficient
+    rec: ncetheirfelicityintheleasttheyalwayscontinuetogrowsufficient
+  seed1: N=2030 trueW=6 acc=1.000 time=32.7s
+    pt : olonelfitzwilliamsoccasionallylaughingathisstupidityprovedth
+    rec: olonelfitzwilliamsoccasionallylaughingathisstupidityprovedth
+  seed2: N=1833 trueW=6 acc=1.000 time=29.2s
+    pt : wthatifanyotherhadcommunicatedsucharelationtomeishouldhavelo
+    rec: wthatifanyotherhadcommunicatedsucharelationtomeishouldhavelo
+  seed3: N=1567 trueW=7 acc=1.000 time=24.9s
+    pt : iwaspartlyurgedbycuriosityandcompassionconfirmedmyresolution
+    rec: iwaspartlyurgedbycuriosityandcompassionconfirmedmyresolution
+  seed4: N=1838 trueW=7 acc=1.000 time=28.8s
+    pt : ulonaccountofthegreaterweightandinferiorlengthoftheharpoonas
+    rec: ulonaccountofthegreaterweightandinferiorlengthoftheharpoonas
+  seed5: N=1956 trueW=6 acc=1.000 time=29.6s
+    pt : amnotatallafraidofherdyingpeopledonotdieoflittletriflingcold
+    rec: amnotatallafraidofherdyingpeopledonotdieoflittletriflingcold
+  seed6: N=1737 trueW=5 acc=1.000 time=27.1s
+    pt : toldseamenandheavilyrolledupinbluepilotclothcutinthequakerst
+    rec: toldseamenandheavilyrolledupinbluepilotclothcutinthequakerst
+  seed7: N=2296 trueW=7 acc=1.000 time=35.6s
+    pt : sentshenotseldomdisplaysthebackandmoreespeciallyhisflankseff
+    rec: sentshenotseldomdisplaysthebackandmoreespeciallyhisflankseff
+  seed8: N=1997 trueW=6 acc=1.000 time=31.8s
+    pt : nsodecisiveamannerasprovedthatshewasnotusedtohaveherjudgment
+    rec: nsodecisiveamannerasprovedthatshewasnotusedtohaveherjudgment
+  seed9: N=2369 trueW=7 acc=1.000 time=36.6s
+    pt : kieatheartilywithoutgreekbuthisaffectionformeatlengthovercam
+    rec: kieatheartilywithoutgreekbuthisaffectionformeatlengthovercam
+  seed10: N=2201 trueW=7 acc=1.000 time=33.9s
+    pt : rbepaidthecomplimentofbeingbelievedsincereithankyouagainanda
+    rec: rbepaidthecomplimentofbeingbelievedsincereithankyouagainanda
+  seed11: N=1735 trueW=5 acc=1.000 time=26.7s
+    pt : hereturnedtolongbourntodinnertodropnohintofwhathadpassedbefo
+    rec: hereturnedtolongbourntodinnertodropnohintofwhathadpassedbefo
+  seed12: N=2174 trueW=7 acc=1.000 time=34.8s
+    pt : ightawideawakewatchwaskeptbyalltheofficersforwardandaftespec
+    rec: ightawideawakewatchwaskeptbyalltheofficersforwardandaftespec
+  seed13: N=1819 trueW=6 acc=1.000 time=28.9s
+    pt : iesofwhalingthoughwellacquaintedwiththeseaasknowntomerchants
+    rec: iesofwhalingthoughwellacquaintedwiththeseaasknowntomerchants
+  seed14: N=2347 trueW=6 acc=1.000 time=38.3s
+    pt : dwithyewhalebonenowthiswaswrittenatatimewhentheblacklimberbo
+    rec: dwithyewhalebonenowthiswaswrittenatatimewhentheblacklimberbo
+mean acc=1.000  min=1.000
+corpus letters: 1851665
+building quadgrams...
+quadgrams: 57795
+  seed0: N=1829 trueW=5 acc=1.000 time=29.9s
+    pt : ncetheirfelicityintheleasttheyalwayscontinuetogrowsufficient
+    rec: ncetheirfelicityintheleasttheyalwayscontinuetogrowsufficient
+  seed1: N=2030 trueW=6 acc=1.000 time=32.6s
+    pt : olonelfitzwilliamsoccasionallylaughingathisstupidityprovedth
+    rec: olonelfitzwilliamsoccasionallylaughingathisstupidityprovedth
+  seed2: N=1833 trueW=6 acc=1.000 time=29.8s
+    pt : wthatifanyotherhadcommunicatedsucharelationtomeishouldhavelo
+    rec: wthatifanyotherhadcommunicatedsucharelationtomeishouldhavelo
+  seed3: N=1567 trueW=7 acc=1.000 time=25.7s
+    pt : iwaspartlyurgedbycuriosityandcompassionconfirmedmyresolution
+    rec: iwaspartlyurgedbycuriosityandcompassionconfirmedmyresolution
+  seed4: N=1838 trueW=7 acc=1.000 time=28.7s
+    pt : ulonaccountofthegreaterweightandinferiorlengthoftheharpoonas
+    rec: ulonaccountofthegreaterweightandinferiorlengthoftheharpoonas
+  seed5: N=1956 trueW=6 acc=1.000 time=30.1s
+    pt : amnotatallafraidofherdyingpeopledonotdieoflittletriflingcold
+    rec: amnotatallafraidofherdyingpeopledonotdieoflittletriflingcold
+  seed6: N=1737 trueW=5 acc=1.000 time=27.0s
+    pt : toldseamenandheavilyrolledupinbluepilotclothcutinthequakerst
+    rec: toldseamenandheavilyrolledupinbluepilotclothcutinthequakerst
+  seed7: N=2296 trueW=7 acc=1.000 time=35.8s
+    pt : sentshenotseldomdisplaysthebackandmoreespeciallyhisflankseff
+    rec: sentshenotseldomdisplaysthebackandmoreespeciallyhisflankseff
+  seed8: N=1997 trueW=6 acc=1.000 time=30.0s
+    pt : nsodecisiveamannerasprovedthatshewasnotusedtohaveherjudgment
+    rec: nsodecisiveamannerasprovedthatshewasnotusedtohaveherjudgment
+  seed9: N=2369 trueW=7 acc=1.000 time=35.4s
+    pt : kieatheartilywithoutgreekbuthisaffectionformeatlengthovercam
+    rec: kieatheartilywithoutgreekbuthisaffectionformeatlengthovercam
+  seed10: N=2201 trueW=7 acc=1.000 time=33.5s
+    pt : rbepaidthecomplimentofbeingbelievedsincereithankyouagainanda
+    rec: rbepaidthecomplimentofbeingbelievedsincereithankyouagainanda
+  seed11: N=1735 trueW=5 acc=1.000 time=26.6s
+    pt : hereturnedtolongbourntodinnertodropnohintofwhathadpassedbefo
+    rec: hereturnedtolongbourntodinnertodropnohintofwhathadpassedbefo
+  seed12: N=2174 trueW=7 acc=1.000 time=34.9s
+    pt : ightawideawakewatchwaskeptbyalltheofficersforwardandaftespec
+    rec: ightawideawakewatchwaskeptbyalltheofficersforwardandaftespec
+  seed13: N=1819 trueW=6 acc=1.000 time=28.9s
+    pt : iesofwhalingthoughwellacquaintedwiththeseaasknowntomerchants
+    rec: iesofwhalingthoughwellacquaintedwiththeseaasknowntomerchants
+  seed14: N=2347 trueW=6 acc=1.000 time=37.4s
+    pt : dwithyewhalebonenowthiswaswrittenatatimewhentheblacklimberbo
+    rec: dwithyewhalebonenowthiswaswrittenatatimewhentheblacklimberbo
+mean acc=1.000  min=1.000

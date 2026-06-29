@@ -1,0 +1,56 @@
+corpus letters: 1851665
+building quadgrams...
+quadgrams: 57795
+  seed0: N=1829 trueW=5 acc=1.000 time=24.8s
+    pt : ncetheirfelicityintheleasttheyalwayscontinuetogrowsufficient
+    rec: ncetheirfelicityintheleasttheyalwayscontinuetogrowsufficient
+  seed1: N=2030 trueW=6 acc=1.000 time=27.2s
+    pt : olonelfitzwilliamsoccasionallylaughingathisstupidityprovedth
+    rec: olonelfitzwilliamsoccasionallylaughingathisstupidityprovedth
+  seed2: N=1833 trueW=6 acc=0.103 time=23.8s
+    pt : wthatifanyotherhadcommunicatedsucharelationtomeishouldhavelo
+    rec: nganorowdiyneatoalipfhfdproenlhspoatmeornindiefrasimhloacmei
+  seed3: N=1567 trueW=7 acc=1.000 time=19.7s
+    pt : iwaspartlyurgedbycuriosityandcompassionconfirmedmyresolution
+    rec: iwaspartlyurgedbycuriosityandcompassionconfirmedmyresolution
+  seed4: N=1838 trueW=7 acc=1.000 time=23.4s
+    pt : ulonaccountofthegreaterweightandinferiorlengthoftheharpoonas
+    rec: ulonaccountofthegreaterweightandinferiorlengthoftheharpoonas
+  seed5: N=1956 trueW=6 acc=0.143 time=25.7s
+    pt : amnotatallafraidofherdyingpeopledonotdieoflittletriflingcold
+    rec: wartiaatfafbahoilbenhmlourkiekeflriiltoieboftftehtofbourcfil
+  seed6: N=1737 trueW=5 acc=1.000 time=22.1s
+    pt : toldseamenandheavilyrolledupinbluepilotclothcutinthequakerst
+    rec: toldseamenandheavilyrolledupinbluepilotclothcutinthequakerst
+  seed7: N=2296 trueW=7 acc=1.000 time=29.2s
+    pt : sentshenotseldomdisplaysthebackandmoreespeciallyhisflankseff
+    rec: sentshenotseldomdisplaysthebackandmoreespeciallyhisflankseff
+mean acc=0.781  min=0.103
+corpus letters: 1851665
+building quadgrams...
+quadgrams: 57795
+  seed0: N=1829 trueW=5 acc=1.000 time=23.0s
+    pt : ncetheirfelicityintheleasttheyalwayscontinuetogrowsufficient
+    rec: ncetheirfelicityintheleasttheyalwayscontinuetogrowsufficient
+  seed1: N=2030 trueW=6 acc=1.000 time=25.8s
+    pt : olonelfitzwilliamsoccasionallylaughingathisstupidityprovedth
+    rec: olonelfitzwilliamsoccasionallylaughingathisstupidityprovedth
+  seed2: N=1833 trueW=6 acc=0.103 time=23.7s
+    pt : wthatifanyotherhadcommunicatedsucharelationtomeishouldhavelo
+    rec: nganorowdiyneatoalipfhfdproenlhspoatmeornindiefrasimhloacmei
+  seed3: N=1567 trueW=7 acc=1.000 time=19.9s
+    pt : iwaspartlyurgedbycuriosityandcompassionconfirmedmyresolution
+    rec: iwaspartlyurgedbycuriosityandcompassionconfirmedmyresolution
+  seed4: N=1838 trueW=7 acc=1.000 time=23.4s
+    pt : ulonaccountofthegreaterweightandinferiorlengthoftheharpoonas
+    rec: ulonaccountofthegreaterweightandinferiorlengthoftheharpoonas
+  seed5: N=1956 trueW=6 acc=0.143 time=25.5s
+    pt : amnotatallafraidofherdyingpeopledonotdieoflittletriflingcold
+    rec: wartiaatfafbahoilbenhmlourkiekeflriiltoieboftftehtofbourcfil
+  seed6: N=1737 trueW=5 acc=1.000 time=21.4s
+    pt : toldseamenandheavilyrolledupinbluepilotclothcutinthequakerst
+    rec: toldseamenandheavilyrolledupinbluepilotclothcutinthequakerst
+  seed7: N=2296 trueW=7 acc=1.000 time=28.4s
+    pt : sentshenotseldomdisplaysthebackandmoreespeciallyhisflankseff
+    rec: sentshenotseldomdisplaysthebackandmoreespeciallyhisflankseff
+mean acc=0.781  min=0.103

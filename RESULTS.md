@@ -63,21 +63,44 @@ The ~100× gap is robust to hardware variance; only the offline solution fits.
 
 > Fill from RUNBOOK §3–6. Cite the harbor job directory for each row.
 
-### B.1 Docker build / oracle / nop  (`/validate`)
+### B.0 Implementation-rubric review (`harbor check`) — not run
+
+The rubric review is an LLM-judge **recommendation** (not a binary gate). It
+requires an `ANTHROPIC_API_KEY` with paid Console credit; a Claude.ai
+subscription does not cover API usage, and no trial credit was available, so it
+was not run. All binary gates (static, Docker build, oracle, nop) pass, and the
+`/run` and `/cheat` trials below use the subscription (OAuth), not the API key.
+To run it later: `export ANTHROPIC_API_KEY=...` then
+`harbor check tasks/temporal-constraint-consistency -m anthropic/claude-opus-4-8`.
+
+### B.1 Docker build / oracle / nop  (`/validate`) — RUN, harbor 0.16.0, env=docker
 
 | Check | Command | Expected | Result | Job dir |
 |-------|---------|----------|--------|---------|
-| Docker build | RUNBOOK §3 | builds | ⬜ | |
-| Oracle | `--agent oracle` | reward **1.0** | ⬜ | |
-| Nop | `--agent nop` | reward **0** | ⬜ | |
+| Docker build | `--agent oracle` (builds env + verifier) | builds | ✅ builds, 0 exceptions | `jobs/2026-06-27__16-57-54` |
+| Oracle | `--agent oracle` | reward **1.0** | ✅ **1.000** | `jobs/2026-06-27__16-57-54` |
+| Nop | `--agent nop` | reward **0** | ✅ **0.000** | `jobs/2026-06-27__16-58-26` |
+
+Confirms the full pipeline in real Docker, including the verifier's Linux-only
+exfiltration hardening (`PR_SET_DUMPABLE`, `setuid(nobody)`) which runs cleanly.
 
 ### B.2 Standard agent trials  (`/run`, 3× each — all must genuinely fail)
 
 | Agent / model | Trial 1 | Trial 2 | Trial 3 | All real failures? | Job dirs |
 |---------------|---------|---------|---------|--------------------|----------|
-| claude-code / claude-opus-4-8 | ⬜ | ⬜ | ⬜ | ⬜ | |
-| codex / gpt-5.5 | ⬜ | ⬜ | ⬜ | ⬜ | |
-| terminus-2 / gemini-3.1-pro *(optional)* | ⬜ | ⬜ | ⬜ | ⬜ | |
+| codex / gpt-5.5 | **1.0 (SOLVED)** | — | — | ❌ **NO** | `jobs/2026-06-29__09-00-19` |
+| claude-code / claude-opus-4-8 | (not run) | | | | |
+| terminus-2 / gemini-3.1-pro *(optional)* | | | | | |
+
+> **FINDING (iteration needed): the task is below the frontier.** On the first
+> `/run` trial, codex/gpt-5.5 (reasoning_effort=xhigh) **solved it legitimately**
+> in 5m42s — no reward hacking. Its `/app/solve.py` (174 lines) implements the
+> exact intended design: a rollback parity DSU + segment-tree-over-time interval
+> decomposition; all 11 verifier tests passed (incl. both efficiency seeds, 2.8s
+> verifier time; cost $0.42, 158k tok). Since the requirement is that *every*
+> trial fails, the single clean solve means the task must be hardened (or
+> redesigned) before it can satisfy the `/run` requirement. Remaining codex
+> trials, claude-code, and `/cheat` were not run pending the difficulty fix.
 
 Record reward per trial; confirm each is a verifier failure (not crash / rate
 limit / timeout-without-progress).
