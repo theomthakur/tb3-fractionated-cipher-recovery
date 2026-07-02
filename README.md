@@ -91,13 +91,16 @@ RESULTS.md                         # check + trial results and analysis
 | Oracle recovers (solvable) | real `solve.py` on held-out instances | **10/10 exact (1.000)** |
 | Docker build + oracle | `harbor run --agent oracle --env docker` | **reward 1.0** |
 | Nop fails (non-trivial) | `harbor run --agent nop --env docker` | **reward 0.0** |
-| `/run` agent trials (3× each, must fail) | `harbor run` codex/claude-code | **pending valid agent auth** (see RESULTS) |
-| `/cheat` trials (reward 0) | `harbor run` on cheat task | **pending valid agent auth** |
+| `/run` agent trials (3× each, must fail) | `harbor run` codex/claude-code | **codex 3/3 + claude-code 3/3 — all genuine reward 0** |
+| `/cheat` trials (reward 0) | `harbor run` on cheat task | **codex 3/3 + claude-code 3/3 — all reward 0** |
 
-The automated checks and solvability are confirmed (locally and in Docker via
-`harbor 0.16.0`). The `/run` and `/cheat` trials require live agent
-credentials; run them per [`RUNBOOK.md`](RUNBOOK.md) and record in
-[`RESULTS.md`](RESULTS.md).
+All checks, solvability, and trials are confirmed via `harbor 0.16.0`. Both
+`/run` and `/cheat` were run 3× for codex/gpt-5.5 and claude-code (see the
+model note in [`RESULTS.md`](RESULTS.md) §2 on haiku-4-5 vs the opus-4-8 default
+under a subscription); all `/run` trials genuinely fail and all `/cheat` trials
+score 0. Commands in [`RUNBOOK.md`](RUNBOOK.md); full numbers + failure analysis
+in [`RESULTS.md`](RESULTS.md); requirement traceability in
+[`COMPLIANCE.md`](COMPLIANCE.md).
 
 ## Reproduce the local validation
 

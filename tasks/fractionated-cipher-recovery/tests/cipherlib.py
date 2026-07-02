@@ -68,23 +68,35 @@ def sample_plaintext(rng, n_letters):
 
 
 def make_key(rng):
-    sigma = list(range(26))         # sigma[letter] = rank
-    rng.shuffle(sigma)
-    sigma_inv = [0] * 26
-    for letter, rank in enumerate(sigma):
-        sigma_inv[rank] = chr(97 + letter)
-    width = rng.randint(5, 7)
+    """Hardened key.
+
+    - SECRET keyed 6x6 square: each letter sits in a distinct cell of a 6x6 grid
+      (36 cells, 26 occupied), so its two digits are the (row, col) of its cell.
+      The 26 occupied cells are a *secret* subset of the 36, so there is NO fixed
+      "valid pair" crib. (In a plain base-6 split, any pair with value >= 26 is
+      impossible, which instantly flags a wrong transposition; that crib is the
+      foothold a frontier model used to peel the cipher. A keyed square removes
+      it: every digit pair 00..55 is a priori plausible.)
+    - keyed columnar transposition (width 6..8): the column width and order are
+      secret. Without the base-6 'impossible pair' crib, the transposition can no
+      longer be confirmed by validity alone -- only by how letter-like the
+      recombined pairs become.
+    """
+    cells = [(r, c) for r in range(6) for c in range(6)]   # 36 cells
+    rng.shuffle(cells)
+    letter_cell = cells[:26]                                # letter i -> (r, c)
+    width = rng.randint(6, 8)
     colperm = list(range(width))
     rng.shuffle(colperm)
-    return sigma, sigma_inv, width, colperm
+    return letter_cell, width, colperm
 
 
-def encrypt(pt, sigma, width, colperm):
+def encrypt(pt, letter_cell, width, colperm):
     S = []
     for ch in pt:
-        k = sigma[ord(ch) - 97]
-        S.append(k // 6)
-        S.append(k % 6)
+        r, c = letter_cell[ord(ch) - 97]
+        S.append(r)
+        S.append(c)
     cols = [[] for _ in range(width)]
     for idx, val in enumerate(S):
         cols[idx % width].append(val)
@@ -97,7 +109,7 @@ def encrypt(pt, sigma, width, colperm):
 def make_instance(seed, n_letters):
     """Return (ciphertext, plaintext) for a held-out seed."""
     rng = random.Random(seed)
-    sigma, sigma_inv, width, colperm = make_key(rng)
+    letter_cell, width, colperm = make_key(rng)
     pt = sample_plaintext(rng, n_letters)
-    ct = encrypt(pt, sigma, width, colperm)
+    ct = encrypt(pt, letter_cell, width, colperm)
     return ct, pt

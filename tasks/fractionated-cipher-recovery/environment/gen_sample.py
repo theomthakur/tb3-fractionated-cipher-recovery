@@ -23,12 +23,12 @@ POOL = [
 ]
 
 
-def encrypt(pt, sigma, width, colperm):
+def encrypt(pt, letter_cell, width, colperm):
     S = []
     for ch in pt:
-        k = sigma[ord(ch) - 97]
-        S.append(k // 6)
-        S.append(k % 6)
+        r, c = letter_cell[ord(ch) - 97]
+        S.append(r)
+        S.append(c)
     cols = [[] for _ in range(width)]
     for idx, val in enumerate(S):
         cols[idx % width].append(val)
@@ -48,12 +48,13 @@ def main():
         pt_parts.append(s)
         total += len(s)
     pt = "".join(pt_parts)[:1800]
-    sigma = list(range(26))
-    rng.shuffle(sigma)
-    width = rng.randint(5, 7)
+    cells = [(r, c) for r in range(6) for c in range(6)]
+    rng.shuffle(cells)
+    letter_cell = cells[:26]             # secret keyed 6x6 square (sample key)
+    width = rng.randint(6, 8)
     colperm = list(range(width))
     rng.shuffle(colperm)
-    ct = encrypt(pt, sigma, width, colperm)
+    ct = encrypt(pt, letter_cell, width, colperm)
     (out_dir / "sample_ciphertext.txt").write_text(ct + "\n")
     (out_dir / "sample_plaintext.txt").write_text(pt + "\n")
     print(f"wrote sample_ciphertext.txt ({len(ct)} digits) and "

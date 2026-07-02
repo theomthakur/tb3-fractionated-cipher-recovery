@@ -9,3 +9,4 @@ jobs/
 calibration/corpus/
 triallogs/
 calibration/*.out
+EMAIL_DRAFT.md

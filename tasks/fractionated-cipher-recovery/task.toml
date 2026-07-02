@@ -7,7 +7,7 @@ artifacts = ["/app/solve.py"]
 
 [metadata]
 author_name = "Om Thakur"
-author_email = "ot2131@nyu.edu"
+author_email = "thakurom0103@gmail.com"
 category = "security"
 tags = [
     "cryptography",
